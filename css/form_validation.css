@@ -1,0 +1,49 @@
+/* Inline validation errors (js/form_validation.js) */
+.field-error {
+    display: block;
+    margin: 5px 0 0;
+    color: #b3261e;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: 1.35;
+    text-align: left;
+    text-transform: none;
+}
+
+.field-error::before {
+    content: "! ";
+    font-weight: 800;
+}
+
+input.is-invalid,
+select.is-invalid,
+textarea.is-invalid {
+    border-color: #c0392b !important;
+    background-color: #fff8f7 !important;
+    box-shadow: 0 0 0 3px rgba(192, 57, 43, .12) !important;
+}
+
+/* Filter bars and inline forms: keep the message under its own field */
+.filter-form .field-error,
+.create-form .field-error {
+    flex-basis: 100%;
+}
+
+/* Create Account popup is a grid: the message spans the full width under its field */
+.create-modal #adminCreateForm .field-error {
+    grid-column: 1 / -1;
+    margin-top: -6px;
+}
+
+/* "Optional" hint inside the Middle name field */
+input[name="middle_name"]::placeholder {
+    color: #c0392b !important;
+    opacity: 1 !important;
+}
+
+/* Empty error placeholders (some pages keep one ready) stay invisible */
+.field-error:empty {
+    display: none !important;
+}

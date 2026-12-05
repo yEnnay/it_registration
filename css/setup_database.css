@@ -1,0 +1,53 @@
+body {
+    min-height: 100vh;
+    background: url('../images/bayangh.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+/* Setup Database Page Styles */
+.form-container {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 32px 28px;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+    max-width: 400px;
+    margin: 50px auto;
+    backdrop-filter: blur(25px);
+}
+.form-container h2 {
+    text-align: center;
+    margin-bottom: 24px;
+    color: #1B3C53;
+}
+.form-group {
+    margin-bottom: 18px;
+}
+.form-group label {
+    display: block;
+    font-weight: 500;
+    margin-bottom: 7px;
+}
+input[type="text"],
+input[type="password"],
+input[type="number"] {
+    width: 95%;
+    padding: 10px;
+    border: 1px solid #bbb;
+    border-radius: 5px;
+    font-size: 1rem;
+}
+.error-messages {
+    color: red;
+    font-size: 0.95em;
+    margin-top: 5px;
+}
+.success-message {
+    background: #27ae60;
+    color: white;
+    padding: 15px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    text-align: center;
+}

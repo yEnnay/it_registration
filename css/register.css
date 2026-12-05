@@ -1,0 +1,610 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap');
+
+/* Hide header and footer completely on register page to match design */
+.main-header,
+footer,
+.main-footer {
+    display: none !important;
+}
+
+html,
+body {
+    height: 100vh;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background:
+        linear-gradient(rgba(20, 14, 11, .55), rgba(20, 14, 11, .55)),
+        url('../images/bookshelf_hero.jpg') center center / cover no-repeat fixed;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+.container::-webkit-scrollbar,
+.form-container::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+}
+
+/* body is a flex item of html; give it full width so the card keeps the same width on every step */
+body {
+    width: 100%;
+}
+
+.container {
+    width: 100%;
+    height: 100vh;
+    max-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+/* Modal registration form card */
+.form-container {
+    position: relative;
+    background: #ffffff;
+    width: 100%;
+    max-width: 650px;
+    height: auto;
+    flex-shrink: 0;
+    border-radius: 14px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    padding: clamp(10px, 2.6vh, 20px) 32px clamp(8px, 2.2vh, 18px);
+    box-sizing: border-box;
+    margin: auto;
+    border: none;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.form-container.step-1,
+.form-container.step-2,
+.form-container.step-3,
+.form-container.step-4 {
+    max-width: 650px;
+    width: 100%;
+}
+
+/* Close button on card top-right */
+.form-close-btn {
+    position: absolute;
+    top: 18px;
+    right: 22px;
+    font-size: 24px;
+    line-height: 1;
+    color: #71717a;
+    text-decoration: none;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-weight: 300;
+    cursor: pointer;
+    transition: color 0.15s ease;
+    z-index: 10;
+}
+
+.form-close-btn:hover {
+    color: #18181b;
+}
+
+/* Card main title */
+.form-container h2 {
+    text-align: center;
+    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    font-size: clamp(18px, 3.6vh, 24px);
+    font-weight: 700;
+    color: #111827;
+    margin: 0 0 clamp(4px, 1.2vh, 10px) 0;
+    letter-spacing: -0.2px;
+}
+
+/* Section title with divider */
+.form-container h3 {
+    font-size: clamp(13px, 2.2vh, 15px);
+    font-weight: 700;
+    color: #111827;
+    margin: 0 0 clamp(5px, 1.4vh, 10px) 0;
+    padding-bottom: clamp(3px, .8vh, 5px);
+    border-bottom: 1px solid #e5e7eb;
+    text-align: left;
+}
+
+.form-column {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    box-shadow: none;
+    min-height: auto;
+    max-height: none;
+    overflow: visible;
+}
+
+.form-step {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Form groups and labels */
+.form-group {
+    margin-bottom: clamp(5px, 1.4vh, 10px);
+    width: 100%;
+}
+
+.form-group label {
+    display: block;
+    font-size: clamp(11.5px, 1.95vh, 13px);
+    font-weight: 600;
+    color: #1f2937;
+    margin-bottom: clamp(2px, .6vh, 4px);
+    padding: 0;
+    line-height: 1.3;
+}
+
+.form-group .required {
+    color: #ef4444;
+    margin-left: 4px;
+    font-weight: 700;
+}
+
+.form-group .optional {
+    color: #ef4444;
+    font-size: 13px;
+    font-weight: 400;
+    margin-left: 6px;
+}
+
+/* Inputs and Selects */
+input[type="text"],
+input[type="password"],
+input[type="date"],
+input[type="number"],
+input[type="email"],
+select {
+    width: 100%;
+    height: clamp(28px, 5.4vh, 36px);
+    padding: clamp(3px, .9vh, 7px) 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: clamp(12.5px, 2vh, 13.5px);
+    color: #1f2937;
+    background-color: #ffffff;
+    box-sizing: border-box;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    font-family: inherit;
+}
+
+input::placeholder {
+    color: #9ca3af;
+    opacity: 1;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: #6b7280;
+    box-shadow: 0 0 0 1px #6b7280;
+}
+
+/* Custom dropdown chevron arrow */
+select,
+.extension-select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-color: #ffffff;
+    background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2214%22%20height%3D%2214%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23374151%22%20stroke-width%3D%222.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolyline%20points%3D%226%209%2012%2015%2018%209%22%3E%3C%2Fpolyline%3E%3C%2Fsvg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 12px;
+    padding-right: 32px;
+    cursor: pointer;
+}
+
+/* Two-column layout */
+.form-row.two-col {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 0;
+}
+
+.form-row.two-col .form-group {
+    flex: 1;
+    margin-bottom: clamp(5px, 1.4vh, 10px);
+}
+
+@media (max-width: 600px) {
+    .form-container {
+        padding: 16px 18px 14px;
+    }
+}
+
+@media (max-width: 340px) {
+    .form-row.two-col {
+        flex-direction: column;
+        gap: 0;
+    }
+}
+
+/* Step 2 Address specific layout */
+.form-step[data-step="2"] .form-row {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 0;
+}
+
+.form-step[data-step="2"] .form-row .form-group {
+    flex: 1;
+    margin-bottom: clamp(5px, 1.4vh, 10px);
+}
+
+@media (max-width: 340px) {
+    .form-step[data-step="2"] .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+}
+
+/* Step 1: two-column grid (ID Number sits beside Gender) to save a full row */
+.form-step[data-step="1"] .form-column,
+.form-step[data-step="3"] .form-column {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 16px;
+    align-items: start;
+}
+
+.form-step[data-step="1"] .form-row.two-col {
+    display: contents;
+}
+
+.form-step[data-step="1"] h3,
+.form-step[data-step="3"] h3 {
+    grid-column: 1 / -1;
+}
+
+.form-step[data-step="1"] .form-group:has(#gender) {
+    grid-row: 2;
+    grid-column: 2;
+}
+
+@media (max-width: 340px) {
+    .form-step[data-step="1"] .form-column,
+    .form-step[data-step="3"] .form-column {
+        display: block;
+    }
+}
+
+/* Keep the Back / Next / Register row pinned to the bottom of the card */
+#registrationForm {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+}
+
+#registrationForm > div:last-child {
+    margin-top: auto !important;
+    padding-top: clamp(6px, 1.4vh, 10px);
+}
+
+/* Age calculation note */
+.form-group small {
+    display: block;
+    color: #888888;
+    font-size: 11px;
+    margin-top: 1px;
+    line-height: 1.25;
+}
+
+/* In Authentication Questions, add gap between question and answer */
+.form-group select + input,
+.form-group select + .input-with-icon {
+    margin-top: clamp(3px, .8vh, 6px);
+}
+
+/* Next / Submit / Prev Buttons */
+#btnNext,
+.btn-submit {
+    background-color: #bd7049 !important;
+    color: #fffaf5 !important;
+    border: none !important;
+    border-radius: 999px !important;
+    padding: 9px 30px !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    min-width: 100px !important;
+    transition: background-color 0.15s ease, opacity 0.15s ease !important;
+    box-shadow: none !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: clamp(30px, 5.4vh, 36px) !important;
+    box-sizing: border-box !important;
+}
+
+#btnNext:hover,
+.btn-submit:hover {
+    background-color: #a75d39 !important;
+}
+
+#btnPrev {
+    background-color: transparent !important;
+    color: #6f4e37 !important;
+    border: 1px solid #dcc3ad !important;
+    border-radius: 999px !important;
+    padding: 9px 24px !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    height: clamp(30px, 5.4vh, 36px) !important;
+    box-sizing: border-box !important;
+    transition: background-color 0.15s ease !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+#btnPrev:hover {
+    background-color: #f3e6d8 !important;
+}
+
+/* The wizard script hides Back on the first step (style="display: none");
+   let that win over the display rule above. */
+#btnPrev[style*="display: none"],
+#btnPrev[style*="display:none"] {
+    display: none !important;
+}
+
+/* Same for Next: the script hides it on the last step, where Register shows. */
+#btnNext[style*="display: none"],
+#btnNext[style*="display:none"] {
+    display: none !important;
+}
+
+/* Match the system theme: italic serif titles, terracotta focus ring */
+.form-container h2 {
+    font-style: italic;
+    color: #2a1d16;
+}
+
+.form-container h3 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-style: italic;
+    color: #2a1d16;
+    border-bottom-color: #f0e2d4;
+}
+
+input:focus,
+select:focus {
+    border-color: #bd7049;
+    box-shadow: 0 0 0 3px rgba(189, 112, 73, .15);
+}
+
+.form-close-btn:hover {
+    color: #bd7049;
+}
+
+/* Eye icon toggle for password fields in Register */
+.input-with-icon {
+    position: relative;
+    display: inline-block;
+    width: 100%;
+    overflow: visible;
+}
+
+.input-with-icon input[type="password"],
+.input-with-icon input[type="text"] {
+    padding-right: 38px;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.toggle-visibility {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin: 0;
+    cursor: pointer;
+    color: #6b7280;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.toggle-visibility svg {
+    width: 18px;
+    height: 18px;
+    display: block;
+    flex-shrink: 0;
+}
+
+.toggle-visibility:focus,
+.toggle-visibility:active,
+.toggle-visibility:hover {
+    outline: none;
+    box-shadow: none;
+    background: transparent;
+    color: #111827;
+}
+
+.toggle-visibility.visible {
+    color: #111827;
+}
+
+/* Hide native browser password-reveal icons so only custom toggle shows */
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear,
+input[type="password"]::-webkit-textfield-decoration-button,
+input[type="password"]::-webkit-credentials-auto-fill-button,
+input[type="password"]::-webkit-outer-spin-button,
+input[type="password"]::-webkit-inner-spin-button {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+
+input[type="password"]::-webkit-contacts-auto-fill-button {
+    display: none !important;
+    visibility: hidden !important;
+}
+
+/* Validation status styles */
+.field-error {
+    display: block;
+    margin-top: 2px;
+    font-size: 0.8rem;
+    padding: 1px 8px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.field-error.checking {
+    color: #666;
+    background-color: #f5f5f5;
+    border-left: 3px solid #999;
+}
+
+.field-error.success {
+    color: #2e7d32;
+    background-color: #e8f5e9;
+    border-left: 3px solid #4caf50;
+}
+
+.field-error.warning {
+    color: #ff8f00;
+    background-color: #fff3e0;
+    border-left: 3px solid #ffa000;
+}
+
+.field-error.error {
+    color: #c62828;
+    background-color: #ffebee;
+    border-left: 3px solid #f44336;
+}
+
+@keyframes pulse {
+    0% { opacity: 0.6; }
+    50% { opacity: 1; }
+    100% { opacity: 0.6; }
+}
+
+.checking {
+    position: relative;
+}
+
+.checking::after {
+    content: '';
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 12px;
+    height: 12px;
+    border: 2px solid #999;
+    border-radius: 50%;
+    border-top-color: transparent;
+    animation: spin 1s linear infinite;
+    display: none;
+}
+
+@keyframes spin {
+    to { transform: translateY(-50%) rotate(360deg); }
+}
+
+input.checking {
+    padding-right: 30px;
+}
+
+/* Error and Success notifications */
+.error-messages {
+    color: #b71c1c;
+    font-size: 0.85em;
+    margin-top: 0;
+    margin-bottom: clamp(6px, 1.4vh, 12px);
+    max-height: clamp(40px, 11vh, 110px);
+    overflow-y: auto;
+    padding: 8px 12px;
+    background: #ffebee;
+    border-radius: 6px;
+    border-left: 3px solid #b71c1c;
+}
+
+.error-messages ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.error-messages li {
+    margin-bottom: 4px;
+}
+
+.success-message {
+    background: #2e7d32;
+    color: white;
+    padding: 12px 16px;
+    border-radius: 6px;
+    margin-bottom: 16px;
+    text-align: center;
+    font-size: 14px;
+}
+
+/* Spacing above scales with the screen height (clamp + vh), so every step fits in one screen. */
+.form-close-btn { top: clamp(10px, 2.4vh, 18px); }
+
+/* Very short screens (e.g. high display scaling / zoom): final tightening */
+@media (max-height: 480px) {
+    .form-container h2 { font-size: 17px; margin-bottom: 3px; }
+    .form-container h3 { margin-bottom: 4px; }
+    .form-group,
+    .form-row.two-col .form-group,
+    .form-step[data-step="2"] .form-row .form-group { margin-bottom: 4px; }
+    .form-group label { margin-bottom: 1px; }
+    input[type="text"],
+    input[type="password"],
+    input[type="date"],
+    input[type="number"],
+    input[type="email"],
+    select { height: 26px; padding-top: 2px; padding-bottom: 2px; }
+    .form-group select + input,
+    .form-group select + .input-with-icon { margin-top: 3px; }
+    #btnNext, .btn-submit, #btnPrev { height: 28px !important; }
+}
+/* Auto-generated ID Number (read-only) */
+input.auto-id-field[readonly] {
+    background-color: #f6efe8;
+    color: #6f4e37;
+    font-weight: 600;
+    letter-spacing: .03em;
+    cursor: default;
+}
+
+input.auto-id-field[readonly]:focus {
+    border-color: #d1d5db;
+    box-shadow: none;
+}

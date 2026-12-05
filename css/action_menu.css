@@ -1,0 +1,323 @@
+/* Three-dots (kebab) menu for table "Actions" cells — design matches the system theme. */
+
+td[data-row-menu="1"] {
+	display: table-cell !important;
+	vertical-align: middle;
+	white-space: nowrap;
+}
+
+.row-menu {
+	position: relative;
+	display: inline-flex;
+}
+
+/* Toggle (⋮) */
+.row-menu > button.row-menu-toggle.row-menu-toggle {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 36px !important;
+	min-width: 36px !important;
+	max-width: 36px !important;
+	height: 36px !important;
+	min-height: 36px !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	font-size: 0 !important;
+	border: 1px solid transparent;
+	border-radius: 50%;
+	background: transparent;
+	color: #6f4e37;
+	box-shadow: none;
+	cursor: pointer;
+	transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+
+.row-menu > button.row-menu-toggle.row-menu-toggle:hover,
+.row-menu.is-open > button.row-menu-toggle.row-menu-toggle {
+	border-color: #ead9c8;
+	background: #f6e9dc;
+	color: #bd7049;
+}
+
+.row-menu > button.row-menu-toggle.row-menu-toggle:focus-visible {
+	outline: 3px solid rgba(189, 112, 73, .35);
+	outline-offset: 2px;
+}
+
+/* Dropdown */
+.row-menu > .row-menu-list {
+	position: fixed;
+	z-index: 1200;
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	gap: 6px;
+	box-sizing: border-box;
+	min-width: 190px;
+	max-width: 260px;
+	padding: 8px;
+	background: #fffdf9;
+	border: 1px solid #ead9c8;
+	border-radius: 12px;
+	box-shadow: 0 14px 36px rgba(42, 29, 22, .18);
+	white-space: normal;
+}
+
+.row-menu > .row-menu-list[hidden],
+.row-menu-list > [hidden] {
+	display: none !important;
+}
+
+/* Items inside the dropdown: full-width pills, one per row */
+.row-menu-list > form,
+.row-menu-list > details,
+.row-menu-list > a,
+.row-menu-list > button {
+	width: 100%;
+	max-width: none;
+	margin: 0;
+	box-sizing: border-box;
+}
+
+.row-menu-list > form:not(.privilege-action) {
+	display: block;
+}
+
+.row-menu-list > form > button,
+.row-menu-list > form > details,
+.row-menu-list > form > details > summary,
+.row-menu-list > details > summary,
+.row-menu-list > a,
+.row-menu-list > button {
+	width: 100% !important;
+	min-width: 0 !important;
+	max-width: none !important;
+	box-sizing: border-box;
+	min-height: 36px;
+	text-align: center;
+	justify-content: center;
+}
+
+.row-menu-list > form > button,
+.row-menu-list > a,
+.row-menu-list > button {
+	font-size: .8rem !important;
+}
+
+.row-menu-list > .row-menu-toggle svg,
+.row-menu > button.row-menu-toggle.row-menu-toggle svg {
+	width: 18px;
+	height: 18px;
+	flex: 0 0 18px;
+}
+
+.row-menu-list > a {
+	display: block;
+	text-decoration: none;
+}
+
+/* Privilege control (select + "View privilege") stacked vertically */
+.row-menu-list > .privilege-action {
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	gap: 6px;
+	width: 100%;
+}
+
+.row-menu-list > .privilege-action label,
+.row-menu-list > .privilege-action select,
+.row-menu-list > .privilege-action .privilege-view {
+	width: 100%;
+	max-width: none;
+}
+
+.row-menu-list > .privilege-action .privilege-view > summary {
+	text-align: center;
+}
+
+.row-menu-list .privilege-popup {
+	right: 0;
+	left: auto;
+}
+
+.row-menu-empty {
+	margin: 4px 6px;
+	color: #8a776a;
+	font-size: .8rem;
+	text-align: center;
+}
+
+/* User dashboard demo buttons */
+.row-menu-list > .table-action {
+	padding: 8px 10px;
+	border-radius: 8px;
+	background: transparent;
+}
+
+.row-menu-list > .table-action:hover {
+	background: #f6e9dc;
+}
+
+/* ---------------------------------------------------------------
+   Refined dropdown: compact, left-aligned menu items (professional)
+   --------------------------------------------------------------- */
+.row-menu > .row-menu-list {
+	gap: 2px;
+	min-width: 168px;
+	max-width: 220px;
+	padding: 6px;
+	border-radius: 10px;
+	box-shadow: 0 10px 28px rgba(42, 29, 22, .16), 0 2px 6px rgba(42, 29, 22, .06);
+}
+
+/* Every action renders as a plain menu row */
+.row-menu-list > form > button,
+.row-menu-list > form > details > summary,
+.row-menu-list > details > summary,
+.row-menu-list > a,
+.row-menu-list > button,
+.row-menu-list .privilege-view > summary {
+	display: flex !important;
+	align-items: center !important;
+	justify-content: flex-start !important;
+	gap: 8px;
+	width: 100% !important;
+	min-height: 34px !important;
+	height: auto !important;
+	margin: 0 !important;
+	padding: 7px 12px !important;
+	border: 0 !important;
+	border-radius: 7px !important;
+	background: transparent !important;
+	box-shadow: none !important;
+	color: #3a2a20 !important;
+	font-family: inherit !important;
+	font-size: .84rem !important;
+	font-weight: 500 !important;
+	letter-spacing: 0 !important;
+	line-height: 1.2 !important;
+	text-align: left !important;
+	text-transform: none !important;
+	text-decoration: none !important;
+	white-space: nowrap;
+	cursor: pointer;
+	transform: none !important;
+}
+
+.row-menu-list > form > button:hover,
+.row-menu-list > form > details > summary:hover,
+.row-menu-list > details > summary:hover,
+.row-menu-list > a:hover,
+.row-menu-list > button:hover,
+.row-menu-list .privilege-view > summary:hover,
+.row-menu-list > form > button:focus-visible,
+.row-menu-list > details > summary:focus-visible,
+.row-menu-list > a:focus-visible {
+	background: #f6e9dc !important;
+	color: #2a1d16 !important;
+	outline: none;
+}
+
+/* Keep elements that the page hides on purpose hidden */
+.row-menu-list > form > button[hidden],
+.row-menu-list .delete-action > input[name="reason"] {
+	display: none !important;
+}
+
+.row-menu-list .delete-action:has(> details.delete-request-menu) > button {
+	display: none !important;
+}
+
+/* "Edit" in Management Records is drawn by CSS (::after) */
+.row-menu-list > details.edit-action > summary {
+	gap: 0 !important;
+	font-size: 0 !important;
+}
+
+.row-menu-list > details.edit-action > summary::after {
+	font-size: .84rem !important;
+	font-weight: 500;
+}
+
+/* Destructive actions: red text, separated by a thin divider */
+.row-menu-list > form:has(.danger),
+.row-menu-list > form:has(.delete-request-menu),
+.row-menu-list > .request-pending {
+	margin-top: 4px !important;
+	padding-top: 4px !important;
+	border-top: 1px solid #f0e2d4 !important;
+}
+
+.row-menu-list > form > button.danger,
+.row-menu-list > form > details.delete-request-menu > summary {
+	color: #a33b2b !important;
+}
+
+.row-menu-list > form > button.danger:hover,
+.row-menu-list > form > details.delete-request-menu > summary:hover {
+	background: #fbe9e5 !important;
+	color: #8c2f20 !important;
+}
+
+/* "Pending" delete request state */
+.row-menu-list > .request-pending:not([hidden]) {
+	display: flex !important;
+	justify-content: flex-start !important;
+	width: 100% !important;
+	min-height: 34px !important;
+	padding: 7px 12px !important;
+	border-radius: 7px !important;
+	background: transparent !important;
+	color: #9a611b !important;
+	font-size: .84rem !important;
+	font-weight: 600 !important;
+	cursor: not-allowed;
+}
+
+/* Privilege control */
+.row-menu-list > .privilege-action {
+	gap: 4px;
+	padding: 4px;
+}
+
+.row-menu-list > .privilege-action select {
+	min-height: 32px !important;
+	border-radius: 7px !important;
+	font-size: .82rem !important;
+}
+
+/* User dashboard (My Books) */
+.row-menu-list > .table-action.danger-text {
+	color: #a33b2b !important;
+}
+
+.row-menu-list > .table-action.danger-text {
+	margin-top: 4px !important;
+	border-top: 1px solid #f0e2d4 !important;
+	border-radius: 0 0 7px 7px !important;
+}
+
+/* When a form holds a normal action followed by a destructive one (Reject / Approve delete),
+   draw the divider only above the destructive button. */
+.row-menu-list > form:has(> button.danger:not(:first-of-type)) {
+	margin-top: 0 !important;
+	padding-top: 0 !important;
+	border-top: 0 !important;
+}
+
+.row-menu-list > form > button.danger:not(:first-of-type) {
+	position: relative;
+	margin-top: 9px !important;
+}
+
+.row-menu-list > form > button.danger:not(:first-of-type)::before {
+	content: "";
+	position: absolute;
+	top: -5px;
+	left: 0;
+	right: 0;
+	height: 1px;
+	background: #f0e2d4;
+}

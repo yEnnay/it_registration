@@ -1,0 +1,908 @@
+﻿html,
+body {
+    min-height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    background: url('../images/loginnn.png') center / cover no-repeat;
+    background-attachment: fixed;
+}
+
+.setup-container {
+    min-height: 100vh;
+    padding: 84px 16px 14px;
+    box-sizing: border-box;
+    overflow: visible;
+}
+
+.setup-card {
+    position: relative;
+    width: 100%;
+    max-width: 960px;
+    box-sizing: border-box;
+    margin: 0 auto;
+    padding: 14px 24px;
+    background: rgba(250, 248, 248, .98);
+    border: 1px solid rgba(255, 255, 255, .4);
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, .12);
+    overflow: visible;
+}
+
+.account-setup-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-bottom: 68px;
+}
+
+.account-setup-card {
+    display: flex;
+    flex-direction: column;
+    height: min(620px, calc(100vh - 164px));
+    box-sizing: border-box;
+    margin-block: auto;
+}
+
+.account-setup-card form {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.account-setup-card .setup-step-panel.is-active {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+.account-setup-card .setup-actions {
+    margin-top: auto;
+    padding-top: 12px;
+}
+
+.setup-card form {
+    max-height: none;
+    overflow: visible;
+}
+
+.setup-card h2,
+.setup-card h3 {
+    color: #172126;
+}
+
+.setup-card h2 {
+    margin: 0 0 8px;
+    text-align: center;
+}
+
+.setup-card h3 {
+    margin: 8px 0;
+    font-size: 1.05rem;
+}
+
+.setup-intro {
+    margin: 0 0 10px;
+    color: #52666c;
+    text-align: center;
+}
+
+.setup-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px 14px;
+}
+
+.setup-grid label {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    color: #24343a;
+    font-size: .82rem;
+}
+
+#setup-form[data-editing-account="0"] [data-step-panel="3"] .setup-grid.password-grid > label,
+#setup-form[data-editing-account="1"] [data-step-panel="3"] .setup-grid.password-grid > label {
+    align-items: start;
+}
+
+#setup-form[data-editing-account="0"] [data-step-panel="1"] .setup-grid {
+    gap: 5px 16px;
+}
+
+#setup-form[data-editing-account="0"] [data-step-panel="1"] .setup-grid label {
+    display: grid;
+    grid-template-columns: minmax(82px, .34fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
+    font-size: .78rem;
+}
+
+#setup-form[data-editing-account="0"] [data-step-panel="2"] .setup-grid label,
+#setup-form[data-editing-account="0"] [data-step-panel="3"] .setup-grid label {
+    display: grid;
+    grid-template-columns: minmax(82px, .34fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
+    font-size: .78rem;
+}
+
+#setup-form[data-editing-account="0"] [data-step-panel="2"] .setup-grid input,
+#setup-form[data-editing-account="0"] [data-step-panel="2"] .setup-grid select,
+#setup-form[data-editing-account="0"] [data-step-panel="3"] .setup-grid input,
+#setup-form[data-editing-account="0"] [data-step-panel="3"] .setup-grid select {
+    min-height: 30px;
+    padding: 3px 7px;
+}
+
+#setup-form[data-editing-account="0"] [data-step-panel="2"] .setup-input-with-icon,
+#setup-form[data-editing-account="0"] [data-step-panel="3"] .setup-input-with-icon {
+    grid-column: 2;
+}
+
+.setup-name-control {
+    display: flex;
+    flex-direction: column;
+    grid-column: 2;
+    gap: 3px;
+    width: 100%;
+    min-width: 0;
+}
+
+.setup-age-control {
+    display: flex;
+    flex-direction: column;
+    grid-column: 2;
+    gap: 3px;
+    width: 100%;
+    min-width: 0;
+}
+
+.setup-age-control small {
+    color: #7f8c8d;
+    font-size: .75rem;
+}
+
+.setup-grid input,
+.setup-grid select {
+    width: 100%;
+    min-height: 32px;
+    box-sizing: border-box;
+    padding: 5px 8px;
+    border: 1px solid #c8d4d7;
+    border-radius: 6px;
+    background: #fff;
+    color: #172126;
+    font: inherit;
+}
+
+#setup-form[data-editing-account="0"] [data-step-panel="1"] .setup-grid input,
+#setup-form[data-editing-account="0"] [data-step-panel="1"] .setup-grid select {
+    min-height: 30px;
+    padding: 3px 7px;
+}
+
+.setup-grid input:disabled {
+    background: #edf1f2;
+    color: #68777b;
+}
+
+.setup-grid input.error,
+.setup-grid select.error {
+    border-color: #ff5b50;
+}
+
+.setup-field-error {
+    display: block;
+    margin-top: 5px;
+    color: red;
+    font-size: .8em;
+    font-weight: 400;
+    grid-column: 2;
+}
+
+#setup-form .setup-name-control > .setup-field-error {
+    grid-column: auto;
+    margin: 4px 0 0;
+    color: red !important;
+}
+
+#setup-form .questions-grid .setup-field-error {
+    display: block;
+    width: 100%;
+    grid-column: 2;
+    align-self: stretch;
+    margin: 4px 0 0;
+    color: #c62828 !important;
+}
+
+.setup-input-with-icon {
+    position: relative;
+    display: block;
+}
+
+.setup-input-with-icon input {
+    padding-right: 42px;
+}
+
+.password-match-feedback {
+    display: block;
+    grid-column: 2;
+    margin-top: 4px;
+    font-size: .8rem;
+}
+
+.password-match-feedback:empty {
+    display: none;
+}
+
+.password-strength-feedback {
+    display: block;
+    grid-column: 2;
+    margin-top: 4px;
+    font-size: .8rem;
+}
+
+.password-strength-label {
+    display: block;
+    font-weight: 600;
+}
+
+.password-strength-feedback.is-weak .password-strength-label {
+    color: #c62828;
+}
+
+.password-strength-feedback.is-medium .password-strength-label {
+    color: #b26a00;
+}
+
+.password-strength-feedback.is-strong .password-strength-label {
+    color: #2e7d32;
+}
+
+.password-requirements {
+    margin: 4px 0 0;
+    padding-left: 18px;
+    color: #c62828;
+    font-size: .95em;
+}
+
+.password-requirements:empty {
+    display: none;
+}
+
+.password-match-feedback.is-match {
+    color: #2e7d32;
+}
+
+.password-match-feedback.is-mismatch {
+    color: #c62828;
+}
+
+.setup-masked-input:not(.setup-visible) {
+    -webkit-text-security: disc;
+    text-security: disc;
+}
+
+.setup-input-with-icon input[type="password"]::-webkit-textfield-decoration-container,
+.setup-input-with-icon input[type="password"]::-webkit-credentials-auto-fill-button {
+    display: none;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.setup-toggle-visibility {
+    position: absolute;
+    top: 50%;
+    right: 8px;
+    width: 30px;
+    height: 30px;
+    transform: translateY(-50%);
+    border: 0;
+    background: transparent;
+    padding: 0;
+    box-shadow: none;
+    outline: none;
+    appearance: none;
+    color: #4b5563;
+    cursor: pointer;
+}
+
+.setup-toggle-visibility:hover,
+.setup-toggle-visibility:focus,
+.setup-toggle-visibility:active {
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    outline: none;
+}
+
+.setup-toggle-visibility svg {
+    display: block;
+}
+
+.questions-grid label:nth-child(odd) {
+    grid-column: 1;
+}
+
+.questions-grid label:nth-child(even) {
+    grid-column: 2;
+}
+
+.setup-stepper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 0 0 9px;
+    padding: 6px 8px;
+    background: rgba(17, 17, 17, 0.04);
+    border: 1px solid rgba(23, 33, 38, 0.08);
+    border-radius: 10px;
+}
+
+.setup-step-indicator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    color: #63757d;
+    font-size: .82rem;
+    font-weight: 600;
+    letter-spacing: .01em;
+}
+
+.setup-step-indicator.is-active {
+    color: #172126;
+}
+
+.step-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #dfe7e9;
+    color: #172126;
+    font-size: .72rem;
+}
+
+.setup-step-indicator.is-active .step-number {
+    background: #111;
+    color: #fff;
+}
+
+.setup-step-panel {
+    display: none;
+}
+
+.setup-step-panel.is-active {
+    display: block;
+}
+
+.setup-close {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    color: #172126;
+    font-size: 1.8rem;
+    line-height: 1;
+    text-decoration: none;
+}
+
+.setup-close:hover {
+    background: rgba(17, 17, 17, 0.06);
+}
+
+.setup-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.setup-step-actions {
+    justify-content: flex-end;
+}
+
+.setup-step-actions [hidden] {
+    display: none;
+}
+
+.setup-primary,
+.setup-secondary,
+.setup-submit,
+.setup-cancel {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 6px;
+    background: #111;
+    color: #fff;
+    cursor: pointer;
+    font: inherit;
+}
+
+.setup-secondary,
+.setup-back {
+    margin-right: auto;
+    background: #dfe7e9;
+    color: #172126;
+}
+
+.setup-cancel {
+    display: inline-flex;
+    align-items: center;
+    background: #806b5c;
+    color: #fff;
+    text-decoration: none;
+}
+
+.setup-primary:hover,
+.setup-submit:hover {
+    background: #2a2a2a;
+}
+
+.setup-secondary:hover,
+.setup-back:hover {
+    background: #d2dfe3;
+}
+
+.setup-cancel:hover {
+    background: #5f4e44;
+}
+
+@media (max-width: 700px) {
+    .setup-container {
+        padding: 72px 8px 10px;
+    }
+
+    .account-setup-container {
+        padding-bottom: 68px;
+    }
+
+    .account-setup-card {
+        height: min(620px, calc(100vh - 152px));
+    }
+
+    .setup-card {
+        padding: 12px;
+    }
+
+    .setup-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 7px 8px;
+    }
+
+    #setup-form[data-editing-account="0"] [data-step-panel="1"] .setup-grid {
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
+
+    #setup-form[data-editing-account="0"] [data-step-panel="1"] .setup-grid label {
+        grid-template-columns: minmax(86px, .34fr) minmax(0, 1fr);
+        gap: 6px;
+        font-size: .72rem;
+    }
+
+    #setup-form[data-editing-account="0"] [data-step-panel="2"] .setup-grid,
+    #setup-form[data-editing-account="0"] [data-step-panel="3"] .setup-grid {
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
+
+    #setup-form[data-editing-account="0"] [data-step-panel="2"] .setup-grid label,
+    #setup-form[data-editing-account="0"] [data-step-panel="3"] .setup-grid label {
+        grid-template-columns: minmax(86px, .34fr) minmax(0, 1fr);
+        gap: 6px;
+        font-size: .72rem;
+    }
+
+    #setup-form[data-editing-account="0"] [data-step-panel="1"] .setup-grid input,
+    #setup-form[data-editing-account="0"] [data-step-panel="1"] .setup-grid select {
+        min-height: 28px;
+        padding: 2px 6px;
+    }
+
+    .setup-stepper {
+        gap: 4px;
+        padding: 6px 4px;
+    }
+
+    .setup-step-indicator {
+        flex-direction: column;
+        gap: 3px;
+        text-align: center;
+        font-size: .68rem;
+    }
+
+    .setup-step-indicator .step-label {
+        overflow-wrap: anywhere;
+    }
+
+    .questions-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .questions-grid label:nth-child(n) {
+        grid-column: 1;
+    }
+
+    .setup-actions {
+        gap: 10px;
+    }
+
+    .setup-primary,
+    .setup-secondary,
+    .setup-submit,
+    .setup-cancel {
+        flex: 1;
+        justify-content: center;
+        padding: 0 12px;
+    }
+}
+
+/* =====================================================================
+   Home-page theme (same as the Super Admin dashboard) for the
+   "Complete Your Account" / "Edit Administrator Account" page. Design only.
+   ===================================================================== */
+body {
+	background:
+		linear-gradient(90deg, rgba(20, 14, 11, .82) 0%, rgba(25, 17, 13, .7) 50%, rgba(20, 14, 11, .82) 100%),
+		url('../images/bookshelf_hero.jpg') center / cover no-repeat fixed;
+	color: #3a2a20;
+	font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Top bar */
+.main-header {
+	background: linear-gradient(180deg, rgba(20, 14, 11, .9), rgba(20, 14, 11, .72));
+	border-bottom: 1px solid rgba(217, 154, 109, .25);
+	backdrop-filter: blur(6px);
+	-webkit-backdrop-filter: blur(6px);
+}
+
+.main-header .logo img {
+	width: 40px;
+	height: 40px;
+	border-radius: 8px;
+	background: #fffaf4;
+	padding: 2px;
+	box-sizing: border-box;
+}
+
+.main-header .logo h1 {
+	color: #fffaf4;
+	font-family: Georgia, "Times New Roman", serif;
+	font-size: 1.45rem;
+	font-style: italic;
+	font-weight: 700;
+	letter-spacing: -.02em;
+}
+
+.main-header .nav-menu ul {
+	gap: 4px;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+}
+
+.main-header .nav-menu a {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 8px 12px;
+	border-radius: 8px;
+	background: transparent;
+	color: #e3d6cb;
+	font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+	font-size: .82rem;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.main-header .nav-menu a:hover {
+	background: rgba(255, 250, 244, .08);
+	color: #fffaf4;
+}
+
+.main-header .nav-menu .nav-badge {
+	position: static;
+	margin: 0;
+	transform: none;
+	background: #bd7049;
+	color: #fffaf5;
+}
+
+.main-header .nav-menu .logout-link a {
+	border: 1px solid rgba(255, 250, 244, .45);
+	border-radius: 999px;
+	color: #fffaf4;
+}
+
+.main-header .nav-menu .logout-link a:hover {
+	border-color: #fffaf4;
+	background: rgba(255, 250, 244, .12);
+}
+
+/* Footer */
+.main-footer {
+	background: #1c140f;
+	border-top: 1px solid rgba(217, 154, 109, .22);
+	color: #cdbfb3;
+	font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+}
+
+.main-footer p {
+	font-size: .82rem;
+	letter-spacing: .02em;
+}
+
+/* Card */
+.setup-card {
+	padding: 20px 28px;
+	background: #fffdf9;
+	border: 1px solid #ead9c8;
+	border-radius: 14px;
+	box-shadow: 0 20px 50px rgba(0, 0, 0, .35);
+}
+
+.setup-card h2 {
+	color: #2a1d16;
+	font-family: Georgia, "Times New Roman", serif;
+	font-size: clamp(1.6rem, 2.4vw, 2rem);
+	font-style: italic;
+	font-weight: 700;
+	letter-spacing: -.03em;
+}
+
+.setup-card h3 {
+	color: #2a1d16;
+	font-family: Georgia, "Times New Roman", serif;
+	font-size: 1.15rem;
+	font-style: italic;
+	font-weight: 700;
+	padding-bottom: 6px;
+	border-bottom: 1px solid #f0e2d4;
+}
+
+.setup-intro {
+	color: #6b5a4e;
+}
+
+.setup-grid label {
+	color: #5a3c2a;
+	font-weight: 600;
+}
+
+.setup-age-control small {
+	color: #8a776a;
+	font-weight: 400;
+}
+
+/* Inputs */
+.setup-grid input,
+.setup-grid select {
+	border: 1px solid #dcc3ad;
+	border-radius: 8px;
+	background: #fffdfb;
+	color: #3a2a20;
+}
+
+.setup-grid input:focus,
+.setup-grid select:focus {
+	outline: none;
+	border-color: #bd7049;
+	box-shadow: 0 0 0 3px rgba(189, 112, 73, .15);
+}
+
+.setup-grid input:disabled {
+	background: #f3ebe3;
+	color: #8a776a;
+}
+
+.setup-toggle-visibility {
+	color: #6b5a4e;
+}
+
+/* Stepper */
+.setup-stepper {
+	background: #f8efe6;
+	border: 1px solid #ead9c8;
+	border-radius: 12px;
+}
+
+.setup-step-indicator {
+	color: #9a8576;
+}
+
+.setup-step-indicator.is-active {
+	color: #2a1d16;
+}
+
+.step-number {
+	background: #ecdccd;
+	color: #6f4e37;
+}
+
+.setup-step-indicator.is-active .step-number {
+	background: #bd7049;
+	color: #fffaf5;
+	box-shadow: 0 0 0 3px rgba(189, 112, 73, .2);
+}
+
+/* Close button */
+.setup-close {
+	color: #6f4e37;
+}
+
+.setup-close:hover {
+	background: #f3e6d8;
+}
+
+/* Buttons (terracotta like the home page) */
+.setup-primary,
+.setup-submit {
+	padding: 0 22px;
+	border-radius: 999px;
+	background: #bd7049;
+	color: #fffaf5;
+	font-weight: 600;
+	transition: background-color .2s ease;
+}
+
+.setup-primary:hover,
+.setup-submit:hover {
+	background: #a75d39;
+}
+
+.setup-secondary,
+.setup-back {
+	padding: 0 22px;
+	border: 1px solid #dcc3ad;
+	border-radius: 999px;
+	background: transparent;
+	color: #6f4e37;
+	font-weight: 600;
+}
+
+.setup-secondary:hover,
+.setup-back:hover {
+	background: #f3e6d8;
+}
+
+.setup-cancel {
+	padding: 0 22px;
+	border-radius: 999px;
+	background: #806b5c;
+	font-weight: 600;
+}
+
+.setup-card .error-messages {
+	border-radius: 8px;
+}
+
+/* ---- Complete Your Account: fit the card on screen without a scrollbar ---- */
+.account-setup-container {
+	padding-top: 72px;
+	padding-bottom: 60px;
+}
+
+.account-setup-card {
+	height: auto;
+	max-height: calc(100vh - 140px);
+	padding: 14px 24px 14px;
+}
+
+.account-setup-card h2 {
+	margin-bottom: 2px;
+	font-size: clamp(1.35rem, 2.2vw, 1.8rem);
+}
+
+.account-setup-card .setup-intro {
+	margin-bottom: 8px;
+	font-size: .85rem;
+}
+
+/* The stepper already names the step, so the repeated panel title is hidden. */
+.account-setup-card .setup-step-panel > h3 {
+	display: none;
+}
+
+.account-setup-card .setup-step-panel.is-active {
+	overflow-y: auto;
+	padding-top: 10px;
+	scrollbar-width: none;
+	-ms-overflow-style: none;
+}
+
+.account-setup-card .setup-step-panel.is-active::-webkit-scrollbar {
+	display: none;
+	width: 0;
+	height: 0;
+}
+
+/* Step 1: four columns, label above its field */
+#setup-form[data-editing-account="0"] [data-step-panel="1"] .setup-grid {
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 6px 12px;
+}
+
+#setup-form[data-editing-account="0"] [data-step-panel="1"] .setup-grid label {
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	gap: 3px;
+	font-size: .76rem;
+}
+
+#setup-form[data-editing-account="0"] [data-step-panel="1"] .setup-name-control,
+#setup-form[data-editing-account="0"] [data-step-panel="1"] .setup-age-control {
+	grid-column: auto;
+	gap: 2px;
+}
+
+#setup-form[data-editing-account="0"] [data-step-panel="1"] .setup-grid input,
+#setup-form[data-editing-account="0"] [data-step-panel="1"] .setup-grid select {
+	min-height: 30px;
+	padding: 3px 8px;
+}
+
+#setup-form[data-editing-account="0"] [data-step-panel="1"] .setup-age-control small {
+	font-size: .66rem;
+	line-height: 1.2;
+}
+
+/* Compact error text so messages don't push the form off the screen */
+.account-setup-card .setup-field-error {
+	margin: 0;
+	font-size: .68rem;
+	line-height: 1.2;
+}
+
+.account-setup-card .setup-actions {
+	padding-top: 10px;
+}
+
+@media (max-width: 900px) {
+	#setup-form[data-editing-account="0"] [data-step-panel="1"] .setup-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-height: 640px) {
+	.account-setup-container {
+		padding-top: 64px;
+		padding-bottom: 50px;
+	}
+
+	.account-setup-card {
+		max-height: calc(100vh - 120px);
+		padding: 10px 20px;
+	}
+
+	.account-setup-card .setup-intro {
+		margin-bottom: 6px;
+		font-size: .78rem;
+	}
+
+	.account-setup-card .setup-stepper {
+		padding-block: 4px;
+	}
+}

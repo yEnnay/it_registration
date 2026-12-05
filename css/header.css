@@ -1,0 +1,236 @@
+/* ===== HEADER BAR ===== */
+.main-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: #6f4e37;
+    border-bottom: 0;
+    backdrop-filter: none;
+    z-index: 1000;
+    padding: 10px 40px; /* smaller padding top/bottom */
+    box-sizing: border-box;
+    
+    
+}
+
+/* Flexbox layout: title (left) + buttons (right) */
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    
+}
+
+/* Title text */
+.header-container h1 {
+    color: white;
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 1.8rem; /* smaller font */
+    font-weight: 400;
+    margin: 0;
+    letter-spacing: 1px;
+    
+}
+
+/* Navigation styling */
+.nav-menu ul {
+    list-style: none;
+    display: flex;
+    margin: 0;
+    padding: 0;
+    gap: 8px;
+    align-items: center;
+}
+
+.nav-menu li {
+    margin-left: 0;
+}
+
+.nav-menu a {
+    display: block;
+    color: #fff;
+    text-decoration: none;
+    padding: 8px 10px;
+    background: rgb(166, 123, 91);
+    border-radius: 6px;
+    transition: background 0.3s;
+    font-weight: 500;
+    line-height: 1.2;
+    text-align: center;
+}
+
+.nav-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    margin-left: 8px;
+    padding: 0 5px;
+    box-sizing: border-box;
+    border-radius: 999px;
+    background: #dc2626;
+    color: #fff;
+    font-size: .72rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.nav-badge[hidden] {
+    display: none;
+}
+
+.nav-menu a:hover {
+    background: rgb(111, 78, 55);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo img {
+    height: 45px;
+    width: 45px;
+    object-fit: contain;
+}
+
+.logo h1 {
+    font-size: 24px;
+    font-weight: 600;
+    color: #fff;
+    margin: 0;
+}
+
+/* Inline field error styling */
+.field-error {
+    color: #b71c1c; /* dark red */
+    font-size: 0.9rem;
+    margin-top: 4px;
+}
+
+/* Darker red specifically for Forgot Password inline mismatch message */
+#confirm-error-inline {
+    color: #b71c1c;
+}
+
+@media (max-width: 700px) {
+    .main-header { padding: 8px 12px; }
+    .header-container { align-items: flex-start; gap: 10px; }
+    .logo h1 { font-size: 20px; }
+    .nav-menu { overflow-x: auto; max-width: 100%; }
+    .nav-menu ul { flex-wrap: nowrap; }
+    .nav-menu a { white-space: nowrap; }
+}
+
+/* Dashboard navigation theme */
+body:has(.admin-page) .admin-header {
+    background: #6f4e37;
+    border-right-color: #ecb176;
+}
+
+body:has(.admin-page) .admin-header .logo h1 {
+    letter-spacing: .02em;
+}
+
+body:has(.admin-page) .admin-header .nav-menu ul {
+    gap: 6px;
+}
+
+body:has(.admin-page) .admin-header .nav-menu a {
+    background: transparent;
+    border: 1px solid transparent;
+    color: #fffaf5;
+    border-radius: 5px;
+}
+
+body:has(.admin-page) .admin-header .nav-menu a:hover,
+body:has(.admin-page) .admin-header .nav-menu a.active {
+    background: #ecb176;
+    color: #4b3325;
+}
+
+.admin-header {
+    width: 250px;
+    height: calc(100vh - 54px);
+    bottom: 54px;
+    box-sizing: border-box;
+    padding: 24px 18px;
+    border-right: 2px solid rgb(236, 177, 118);
+    border-bottom: 0;
+}
+
+.admin-header .header-container {
+    height: 100%;
+    display: block;
+}
+
+.admin-header .logo {
+    margin-bottom: 28px;
+}
+
+.admin-header .logo h1 {
+    font-size: 24px;
+}
+
+.admin-header .nav-menu {
+    max-width: none;
+    overflow: visible;
+    height: calc(100% - 73px);
+}
+
+.admin-header .nav-menu ul {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    height: 100%;
+}
+
+.admin-header .nav-menu a {
+    padding: 11px 12px;
+    text-align: left;
+    white-space: normal;
+}
+
+.admin-header .nav-menu .nav-badge {
+    float: right;
+    margin-left: 8px;
+}
+
+.admin-header .nav-menu a[data-management-target="registration-management"] {
+    position: relative;
+}
+
+.admin-header .nav-menu a[data-management-target="registration-management"] .nav-badge {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    float: none;
+    margin-left: 0;
+    transform: translateY(-50%);
+}
+
+.admin-header .nav-menu a.active {
+    background: rgb(236, 177, 118);
+    color: rgb(73, 47, 33);
+}
+
+.admin-header .nav-menu .logout-link {
+    margin-top: auto;
+}
+
+@media (max-width: 700px) {
+    .admin-header {
+        width: 210px;
+        height: calc(100vh - 54px);
+        bottom: 54px;
+        padding: 18px 12px;
+    }
+
+    .admin-header .logo h1 {
+        font-size: 20px;
+    }
+}
